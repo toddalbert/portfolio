@@ -12,16 +12,40 @@ Guidance for Claude Code (claude.ai/code) when working in this repository.
 
 There is no test framework configured; `npm test` does not exist.
 
+### Local environment (important)
+
+This is an **Apple-Silicon (arm64)** machine and the app requires **Node ≥ 16**
+(Node 24 is the configured default via `~/.zshrc`). Two gotchas that produce
+confusing failures:
+
+- A **bare `node`/`npm` in a non-login shell resolves to an ancient x64
+  `v14.21.3`** (Rosetta), which cannot build Next 13.4 (undici `uncaughtException`).
+  Run tooling through a login shell so nvm loads: `zsh -lic 'npm run build'`.
+- `node_modules` must be installed **under arm64 Node** so the matching
+  `@next/swc-darwin-arm64` binary is present. If it was installed under x64 Node
+  you'll only have `@next/swc-darwin-x64`; Next then falls back to the WASM SWC
+  build and `next dev` throws `Cannot read properties of undefined (reading
+  'config')` from the postcss-loader. Fix: reinstall under arm64 Node
+  (`zsh -lic 'npm install'`).
+- `next dev` **must run with the project dir as its cwd** (postcss config
+  resolution is cwd-relative). `npm run dev` handles this; launching `next dev`
+  from another directory reproduces the same postcss `config` error even on a
+  healthy install.
+
 ## Deployment
 
-Firebase Hosting's Next.js framework backend (`frameworksBackend`, region
-`us-central1`) against the `toddalbert-com` project (see `firebase.json` /
-`.firebaserc`). `next.config.js` is empty — this is a **server-rendered** app,
-**not** a static export.
+**Static export.** `next.config.js` sets `output: 'export'`, so `npm run build`
+emits plain HTML to `out/`, which Firebase Hosting serves directly from its CDN —
+**no** Cloud Run / SSR backend. `firebase.json` has `cleanUrls: true` (so
+`/apps/lyme-tracker/privacy` serves `out/apps/lyme-tracker/privacy.html` without
+the extension) and holds the `/book` → `/books/out-of-the-fish-tank` redirect
+(static exports ignore `next.config.js` `redirects()`). Deploys are **manual**
+via `npm run deploy` (`firebase deploy`, project `toddalbert-com` — see
+`.firebaserc`); there is no CI deploy workflow.
 
 ## Architecture
 
-Next.js 13 App Router. Two routes:
+Next.js 13 App Router. Routes:
 
 - **`app/page.js`** — the homepage. A thin orchestrator that renders the
   `app/components/home/*` sections in narrative order inside a single warm
@@ -30,6 +54,11 @@ Next.js 13 App Router. Two routes:
   the book _Out of the Fish Tank_, with its own literary brand (parchment /
   oxblood palette, Oswald + Spectral) and JSON-LD `Book` structured data.
   Intentionally separate from the portfolio's visual language.
+- **`app/apps/lyme-tracker/privacy/page.js`** — the privacy policy for the
+  Lyme Tracker mobile app (URL `/apps/lyme-tracker/privacy`). A self-contained,
+  no-JS static page in the site's warm-editorial theme; linked unobtrusively
+  from the homepage footer. States that the app collects no PII or data and
+  keeps everything on-device.
 
 `app/layout.js` holds global metadata (Open Graph / Twitter cards) and applies
 the font CSS variables to `<body>`.

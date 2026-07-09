@@ -1,3 +1,4 @@
+import Link from 'next/link'
 import { footerLinks } from './data'
 
 // Contact footer — dark, with social/résumé links.
@@ -37,7 +38,15 @@ export default function SiteFooter() {
           </div>
         </div>
         <div className='mt-[44px] pt-[22px] border-t border-night-line flex justify-between flex-wrap gap-[12px] font-mono text-[12px] tracking-[0.03em] text-night-faint'>
-          <span>© 2026 Todd Albert</span>
+          <span>
+            © 2026 Todd Albert
+            <span aria-hidden='true' className='mx-[8px] text-night-line'>·</span>
+            <Link
+              href='/apps/lyme-tracker/privacy'
+              className='text-night-faint underline decoration-night-line underline-offset-2 transition-colors hover:text-night-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-clay-light focus-visible:ring-offset-2 focus-visible:ring-offset-night'>
+              Lyme Tracker Privacy
+            </Link>
+          </span>
           <span>VP of Engineering · leading teams across 5 countries</span>
         </div>
       </div>

@@ -59,6 +59,12 @@ Next.js 13 App Router. Routes:
   no-JS static page in the site's warm-editorial theme; linked unobtrusively
   from the homepage footer. States that the app collects no PII or data and
   keeps everything on-device.
+- **`app/apps/gi-track/privacy/page.js`** — the privacy policy for the GI Track
+  mobile app (URL `/apps/gi-track/privacy`). Same self-contained, no-JS static
+  page pattern and warm-editorial theme as the Lyme Tracker policy; also linked
+  from the homepage footer. States that the app collects no data, keeps
+  everything in a local on-device database, and only exports (backup, doctor
+  report, photos) when the user explicitly chooses.
 
 `app/layout.js` holds global metadata (Open Graph / Twitter cards) and applies
 the font CSS variables to `<body>`.

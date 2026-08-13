@@ -52,6 +52,12 @@ export default function SiteFooter() {
               className='text-night-faint underline decoration-night-line underline-offset-2 transition-colors hover:text-night-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-clay-light focus-visible:ring-offset-2 focus-visible:ring-offset-night'>
               GI Track Privacy
             </Link>
+            <span aria-hidden='true' className='mx-[8px] text-night-line'>·</span>
+            <Link
+              href='/apps/silly-shooter/privacy'
+              className='text-night-faint underline decoration-night-line underline-offset-2 transition-colors hover:text-night-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-clay-light focus-visible:ring-offset-2 focus-visible:ring-offset-night'>
+              Silly Shooter Privacy
+            </Link>
           </span>
           <span>VP of Engineering · leading teams across 5 countries</span>
         </div>

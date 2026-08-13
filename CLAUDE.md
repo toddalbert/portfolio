@@ -65,6 +65,13 @@ Next.js 13 App Router. Routes:
   from the homepage footer. States that the app collects no data, keeps
   everything in a local on-device database, and only exports (backup, doctor
   report, photos) when the user explicitly chooses.
+- **`app/apps/silly-shooter/privacy/page.js`** — the privacy policy for the
+  Silly Shooter iOS game (URL `/apps/silly-shooter/privacy`). Same
+  self-contained, no-JS static page pattern and warm-editorial theme as the
+  other two policies; also linked from the homepage footer. States that the
+  game collects nothing, makes no network connections at all (it plays fully
+  offline), has no ads or in-app purchases, and stores only game progress
+  (levels, stars, coins, missions) in local on-device storage.
 
 `app/layout.js` holds global metadata (Open Graph / Twitter cards) and applies
 the font CSS variables to `<body>`.

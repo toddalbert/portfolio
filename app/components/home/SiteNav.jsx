@@ -1,6 +1,6 @@
-import { navLinks, RESUME_URL } from './data'
+import { navLinks } from './data'
 
-// Sticky translucent nav — wordmark + section anchors + résumé.
+// Sticky translucent nav — wordmark + section anchors.
 export default function SiteNav() {
   return (
     <div className='sticky top-0 z-50 bg-paper/[0.86] backdrop-blur-[10px] border-b border-hair'>
@@ -25,13 +25,6 @@ export default function SiteNav() {
               {l.label}
             </a>
           ))}
-          <a
-            href={RESUME_URL}
-            target='_blank'
-            rel='noopener'
-            className='no-underline text-clay-ink rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-clay focus-visible:ring-offset-2 focus-visible:ring-offset-paper'>
-            Résumé&nbsp;↗
-          </a>
         </nav>
       </div>
     </div>

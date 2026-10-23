@@ -17,8 +17,7 @@ export default function HowILead() {
           <p className='mt-[20px] text-[1.1rem] leading-[1.6] text-umber-muted max-w-[58ch]'>
             My differentiator is an instinct I install across an organization, not a thing I do alone:{' '}
             <b className='text-umber font-semibold'>reverse-engineer the live system.</b> Understand why production
-            behaves the way it does, then change it deliberately — never the demolish-and-rewrite reflex that’s the top
-            fear when hiring a senior engineering leader.
+            behaves the way it does, then change it deliberately — never the demolish-and-rewrite reflex.
           </p>
         </div>
         <div className='mt-[clamp(36px,5vw,48px)] grid grid-cols-[repeat(auto-fit,minmax(250px,1fr))] gap-px bg-hair border border-hair rounded-[12px] overflow-hidden'>

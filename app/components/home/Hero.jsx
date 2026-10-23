@@ -1,4 +1,4 @@
-import { stats, RESUME_URL, LINKEDIN_URL } from './data'
+import { stats } from './data'
 
 // Hero — positioning statement, portrait, and the animated stat band.
 export default function Hero() {
@@ -22,22 +22,8 @@ export default function Hero() {
             </p>
             <div className='flex flex-wrap gap-[12px] mt-[30px]'>
               <a
-                href={RESUME_URL}
-                target='_blank'
-                rel='noopener'
-                className='font-mono text-[13px] tracking-[0.02em] px-[22px] py-[13px] rounded-[3px] no-underline bg-umber text-paper border border-umber transition-colors hover:bg-[#3a3026] hover:border-[#3a3026] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-clay focus-visible:ring-offset-2 focus-visible:ring-offset-paper'>
-                Latest résumé
-              </a>
-              <a
-                href={LINKEDIN_URL}
-                target='_blank'
-                rel='noopener'
-                className='font-mono text-[13px] tracking-[0.02em] px-[22px] py-[13px] rounded-[3px] no-underline bg-paper-card text-umber border border-hair-strong transition-colors hover:border-clay hover:text-clay focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-clay focus-visible:ring-offset-2 focus-visible:ring-offset-paper'>
-                LinkedIn ↗
-              </a>
-              <a
                 href='#outcomes'
-                className='font-mono text-[13px] tracking-[0.02em] px-[22px] py-[13px] rounded-[3px] no-underline bg-paper-card text-umber border border-hair-strong transition-colors hover:border-clay hover:text-clay focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-clay focus-visible:ring-offset-2 focus-visible:ring-offset-paper'>
+                className='font-mono text-[13px] tracking-[0.02em] px-[22px] py-[13px] rounded-[3px] no-underline bg-umber text-paper border border-umber transition-colors hover:bg-[#3a3026] hover:border-[#3a3026] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-clay focus-visible:ring-offset-2 focus-visible:ring-offset-paper'>
                 Selected outcomes
               </a>
             </div>

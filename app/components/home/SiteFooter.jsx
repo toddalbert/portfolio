@@ -11,14 +11,11 @@ export default function SiteFooter() {
       <div className='max-w-shell mx-auto px-[clamp(22px,5vw,56px)]'>
         <div className='flex flex-wrap justify-between gap-[32px] items-end'>
           <div>
-            <span className='font-mono text-[12px] tracking-[0.16em] uppercase text-night-label'>Contact</span>
-            <h2
+            <span
               id='contact-h'
-              className='mt-[14px] mb-0 font-newsreader font-medium text-[clamp(1.7rem,3.2vw,2.4rem)] leading-[1.1] text-night-bright'>
-              Taking a big system further?
-              <br />
-              Let’s talk.
-            </h2>
+              className='block font-mono text-[12px] tracking-[0.16em] uppercase text-night-label'>
+              Contact
+            </span>
             <div className='flex flex-wrap gap-[10px] mt-[22px]'>
               {footerLinks.map((l) => (
                 <a
@@ -59,7 +56,7 @@ export default function SiteFooter() {
               Silly Shooter Privacy
             </Link>
           </span>
-          <span>VP of Engineering · leading teams across 5 countries</span>
+          <span>VP of Engineering · leading teams across 6 countries</span>
         </div>
       </div>
     </footer>

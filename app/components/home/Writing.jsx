@@ -16,8 +16,7 @@ export default function Writing() {
           </h2>
           <p className='mt-[20px] text-[1.1rem] leading-[1.6] text-umber-muted max-w-[58ch]'>
             The model isn't the moat — proximity to customer data and workflow is. I make technology bets for 
-            software companies that have to compete with the labs, not pretend they won't. Getting that call 
-            right is what a CTO is for.
+            software companies that have to compete with the labs, not pretend they won't.
           </p>
         </div>
         <div className='mt-[clamp(36px,5vw,48px)] grid grid-cols-[repeat(auto-fit,minmax(290px,1fr))] gap-[24px]'>

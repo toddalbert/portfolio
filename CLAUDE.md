@@ -65,7 +65,7 @@ Next.js 13 App Router. Routes:
   page pattern and dark Ice Core canvas as the Lyme Tracker policy; also linked
   from the homepage footer. States that the app collects no data, keeps
   everything in a local on-device database, and only exports (backup, doctor
-  report, photos) when the user explicitly chooses.
+  report) when the user explicitly chooses.
 - **`app/apps/silly-shooter/privacy/page.js`** — the privacy policy for the
   Silly Shooter iOS game (URL `/apps/silly-shooter/privacy`). Same
   self-contained, no-JS static page pattern and dark Ice Core canvas as the

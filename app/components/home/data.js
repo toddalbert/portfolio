@@ -45,11 +45,11 @@ export const outcomes = [
   },
   {
     num: '02',
-    context: 'ENG LEADERSHIP · SITE IMPACT',
+    context: 'VP APP DEVELOPMENT · SITE IMPACT',
     title: 'Rebuilding Delivery & Infrastructure Under Pressure',
     body: 'Turned around a cloud-native AdTech platform under deadline pressure — multi-region availability, SRE/DevOps discipline, CI/CD, and observability built into the team’s habits.',
     metrics: [
-      { n: '$6.8M', l: 'turnaround' },
+      { n: '$6.8M', l: 'initiative rescued' },
       { n: '$600K/yr', l: 'est. savings' },
     ],
   },
@@ -105,7 +105,7 @@ export const rangeCards = [
   {
     meta: '30 years',
     title: 'Software & engineering leadership',
-    body: 'AI, mobile, games, AR/VR, e-commerce, blockchain — Principal, VP, CTO. If it ships, I’ve led the team that built and scaled it.',
+    body: 'AI, mobile, games, AR/VR, e-commerce, blockchain — Lead, VP, CTO. If it ships, I’ve led the team that built and scaled it.',
     takeaway: '→ the core of the work',
   },
   {
@@ -128,7 +128,7 @@ export const writingCards = [
   {
     kind: 'Keynote',
     title: 'Building Defensible AI Your Customers Will Love',
-    body: 'I presented a talk to the South Florida CTO Club I am a member of on the traps to avoid, rules to follow, and roadmap and architecture to add defensible and lovable AI to your product.',
+    body: 'I gave this talk at the South Florida CTO Club, where I’m a member: the traps to avoid, the rules to follow, and the roadmap and architecture for adding defensible, lovable AI to your product.',
     cta: 'Join the Club ↗',
     href: 'https://southflcto.org/',
   },

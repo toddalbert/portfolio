@@ -10,7 +10,7 @@ export default function Book() {
         <div>
           <SectionHead id='book-h' label='New book' title='Out of the Fish Tank'>
             I spent years reconstructing the life of my ancestor Chaim Zeidler — a Galician Jew who survived captivity
-            in the First World War, lived under a series of assumed identities, and finally remade himself in Brooklyn.
+            in the First World War, lived under a series of borrowed names, and finally remade himself in Brooklyn.
             A family that wouldn’t be erased, pieced back together from the records it left behind.
           </SectionHead>
           <p className='mt-[clamp(18px,2.2vw,30px)]'>

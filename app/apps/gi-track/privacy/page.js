@@ -19,7 +19,7 @@ export const metadata = {
   },
 }
 
-const LAST_UPDATED = 'July 13, 2026'
+const LAST_UPDATED = 'December 6, 2026'
 const EYEBROW =
   "flex items-center gap-[10px] font-mono text-[12px] tracking-[0.06em] text-ice-muted before:content-[''] before:flex-none before:w-[9px] before:h-[9px] before:bg-ice-accent"
 
@@ -116,6 +116,10 @@ export default function GITrackPrivacyPage() {
             . GI Track has no user accounts, no servers, and makes no network
             connections to send your data anywhere.
           </p>
+          <p>
+            Meal photos you attach are read from your photo library with your
+            permission and stored locally.
+          </p>
         </Section>
 
         <Section title='What we collect'>
@@ -148,14 +152,6 @@ export default function GITrackPrivacyPage() {
               <span>
                 <strong className='font-semibold text-ice-head'>Doctor report</strong>{' '}
                 — generates a PDF you share or email.
-              </span>
-            </li>
-            <li className='flex gap-3'>
-              <span aria-hidden='true' className='mt-2.5 w-1.5 h-1.5 bg-ice-accent flex-none' />
-              <span>
-                <strong className='font-semibold text-ice-head'>Photos</strong> —
-                meal photos you attach are read from your photo library with your
-                permission and stored locally.
               </span>
             </li>
           </ul>

@@ -1,5 +1,5 @@
 import Link from 'next/link'
-import { oswald, spectral } from '../../fonts'
+import { oswald, spectral, spaceMono } from './fonts'
 
 const AMAZON_URL = 'https://a.co/d/050pcESP'
 const AMAZON_SAMPLE_URL = 'https://read.amazon.com/sample/B0H4766WZ9?clientId=share'
@@ -90,7 +90,9 @@ const EYEBROW = 'font-mono text-[12px] tracking-[0.16em] uppercase text-clay-ink
 
 export default function BookPage() {
   return (
-    <main className={`${spectral.variable} font-hanken text-umber-body min-h-screen`}>
+    <main
+      data-page='book'
+      className={`${spectral.variable} ${spaceMono.variable} font-hanken text-umber-body bg-paper min-h-screen`}>
       <script
         type='application/ld+json'
         dangerouslySetInnerHTML={{ __html: JSON.stringify(bookSchema) }}

@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Social card source — toddalbert.com</title>
+<!--
+  Source for public/toddalbert-og-image.png (1200×630). Not deployed.
+  Regenerate from the repo root (needs network access for the fonts; the
+  throwaway profile keeps headless Chrome away from an open browser):
+
+    "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless=new \
+      --user-data-dir="$(mktemp -d)" --hide-scrollbars --force-device-scale-factor=1 \
+      --window-size=1200,630 --virtual-time-budget=5000 \
+      --screenshot="$PWD/public/toddalbert-og-image.png" "file://$PWD/design/og-card.html"
+
+  The four stats mirror `stats` in app/components/home/data.js: change both together.
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@800;900&family=Hanken+Grotesk:wght@400&family=IBM+Plex+Mono:wght@400&display=block">
+<style>
+:root{--deep:#06202F;--rule:#1D4358;--white:#F3F9FC;--mid:#A8C0CE;--glow:#62C4EC}
+*{box-sizing:border-box;margin:0}
+html,body{width:1200px;height:630px;overflow:hidden;background:var(--deep)}
+body{position:relative;font-family:'Hanken Grotesk',sans-serif;color:var(--mid);-webkit-font-smoothing:antialiased}
+.mono{font-family:'IBM Plex Mono',monospace;font-weight:400}
+.display{font-family:'Big Shoulders Display',sans-serif;text-transform:uppercase;color:var(--white)}
+
+/* The portrait is screened onto the navy, so its black backdrop disappears. */
+.photo{position:absolute;top:0;right:0;height:630px;background:var(--deep)}
+.photo img{display:block;height:100%;filter:grayscale(1) contrast(1.05);mix-blend-mode:screen;-webkit-mask-image:linear-gradient(to right,transparent 0,#000 24%);mask-image:linear-gradient(to right,transparent 0,#000 24%)}
+
+.copy{position:absolute;left:64px;top:54px}
+.label{display:flex;align-items:center;gap:12px;font-size:19px;line-height:1;letter-spacing:.06em}
+.label::before{content:"";width:12px;height:12px;background:var(--glow)}
+h1{margin-top:24px;font-weight:900;font-size:94px;line-height:.86;letter-spacing:.004em;white-space:nowrap}
+.role{margin-top:24px;font-size:18px;line-height:1;letter-spacing:.12em;text-transform:uppercase;color:var(--glow)}
+.tag{margin-top:18px;max-width:590px;font-size:22px;line-height:1.42}
+
+.stats{position:absolute;left:64px;bottom:0;display:flex;height:150px;border-top:1px solid var(--rule)}
+.stat{display:flex;flex-direction:column;justify-content:center;padding:0 30px 0 26px;border-left:1px solid var(--rule)}
+.stat:first-child{padding-left:0;border-left:0}
+.n{font-weight:800;font-size:66px;line-height:1}
+.l{margin-top:8px;font-size:13px;line-height:1.35;letter-spacing:.1em;text-transform:uppercase}
+.url{position:absolute;right:36px;bottom:30px;font-size:17px;line-height:1;letter-spacing:.04em}
+</style>
+</head>
+<body>
+  <figure class="photo"><img src="../public/todd-headshot.jpg" alt=""></figure>
+
+  <div class="copy">
+    <p class="label mono">Todd H. Albert, Ph.D.</p>
+    <h1 class="display">Founder-CTO &amp;<br>Technology Leader</h1>
+    <p class="role mono">VP of Engineering at CYPHER Learning</p>
+    <p class="tag">Builds, scales, and leads engineering organizations and the systems, platforms, and teams that drive impact.</p>
+  </div>
+
+  <div class="stats">
+    <div class="stat"><div class="n display">2M</div><div class="l mono">Monthly<br>active users</div></div>
+    <div class="stat"><div class="n display">700+</div><div class="l mono">Enterprise<br>customers</div></div>
+    <div class="stat"><div class="n display">42</div><div class="l mono">Engineers<br>led</div></div>
+    <div class="stat"><div class="n display">8</div><div class="l mono">Countries<br>&nbsp;</div></div>
+  </div>
+
+  <p class="url mono">toddalbert.com</p>
+</body>
+</html>

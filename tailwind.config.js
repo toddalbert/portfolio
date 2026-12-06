@@ -1,4 +1,9 @@
 /** @type {import('tailwindcss').Config} */
+
+// An Ice Core colour reads its value from a CSS variable that [data-tone] sets
+// in globals.css, so the same class works on a dark band and on a light one.
+const tone = (name) => `rgb(var(--ice-${name}) / <alpha-value>)`
+
 module.exports = {
   content: [
     './pages/**/*.{js,ts,jsx,tsx,mdx}',
@@ -39,12 +44,25 @@ module.exports = {
           soft: '#D8B98A',
         },
 
-        // 2026 warm-editorial redesign tokens (primary brand, per Todd Albert.dc.html).
-        // Namespaced to avoid colliding with the legacy dark-theme tokens above.
+        // Ice Core — the site palette (homepage + app privacy pages).
+        ice: {
+          bg: tone('bg'), // band background
+          panel: tone('panel'), // raised surface on the band
+          rule: tone('rule'), // hairlines
+          rule2: tone('rule2'), // stronger rules / control borders
+          head: tone('head'), // headings and emphasised text
+          body: tone('body'), // body text
+          muted: tone('muted'), // secondary text
+          soft: tone('soft'), // labels / fine print
+          accent: tone('accent'),
+          'on-accent': tone('on-accent'), // text on an accent fill
+        },
+
+        // Warm-editorial tokens — the book page's parchment palette.
         paper: {
           DEFAULT: '#F4EEE3', // page background
           card: '#FAF6EE', // card / panel surface on light
-          alt: '#EFE7D8', // alternating section background (Range, Book)
+          alt: '#EFE7D8', // alternating section background
           portrait: '#EBE2D2', // headshot frame backdrop
         },
         umber: {
@@ -66,41 +84,24 @@ module.exports = {
           light: '#D08658', // accent on dark sections
           glow: '#E8C9A8', // accent hover glow on dark
         },
-        night: {
-          DEFAULT: '#271E16', // dark section background
-          card: '#2E251B', // card surface on dark
-          line: '#46392B', // borders / grid gaps on dark
-          text: '#F1E9DB', // body text on dark
-          bright: '#F6EFE2', // headings on dark
-          muted: '#C3B6A0', // secondary text on dark
-          body: '#BCAF99', // card body on dark
-          label: '#9C8E78', // labels on dark
-          faint: '#958874', // footer fine print (AA-tuned from spec #8A7C66)
-        },
       },
       fontFamily: {
         hanken: ['var(--font-hanken)', 'system-ui', 'sans-serif'],
-        newsreader: ['var(--font-newsreader)', 'serif'],
-        mono: ['var(--font-space-mono)', 'monospace'],
+        display: ['var(--font-display)', '"Arial Narrow"', 'sans-serif'],
+        // IBM Plex Mono site-wide; the book page swaps in Space Mono.
+        mono: ['var(--font-mono)', 'ui-monospace', 'monospace'],
       },
       maxWidth: {
-        shell: '1180px', // spec content column
+        shell: '1360px', // homepage content column
       },
       keyframes: {
         rise: {
           from: { opacity: '0', transform: 'translateY(20px)' },
           to: { opacity: '1', transform: 'none' },
         },
-        // Pulsing dot in the nav wordmark / footer (spec @keyframes thapulse).
-        thapulse: {
-          '0%': { boxShadow: '0 0 0 0 rgba(180,91,60,.45)' },
-          '70%': { boxShadow: '0 0 0 8px rgba(180,91,60,0)' },
-          '100%': { boxShadow: '0 0 0 0 rgba(180,91,60,0)' },
-        },
       },
       animation: {
         rise: 'rise 0.7s cubic-bezier(0.16,1,0.3,1) both',
-        thapulse: 'thapulse 2.8s ease-out infinite',
       },
     },
   },

@@ -1,5 +1,5 @@
 import './globals.css'
-import { hankenGrotesk, newsreader, spaceMono } from './fonts'
+import { hankenGrotesk, bigShoulders, plexMono } from './fonts'
 
 const description =
   'Two-time founder-CTO leading engineering at scale — ~2M monthly users, 700+ enterprise customers. I own the technology decisions that grow the business, not just keep it running.'
@@ -42,7 +42,7 @@ export default function RootLayout({ children }) {
   return (
     <html lang='en'>
       <body
-        className={`${hankenGrotesk.className} ${hankenGrotesk.variable} ${newsreader.variable} ${spaceMono.variable}`}>
+        className={`${hankenGrotesk.className} ${hankenGrotesk.variable} ${bigShoulders.variable} ${plexMono.variable}`}>
         {children}
       </body>
     </html>

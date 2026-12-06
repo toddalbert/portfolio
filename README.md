@@ -30,14 +30,16 @@ There is no test framework configured in this project.
 - **`app/page.js`** — homepage; composes the section components in narrative order.
 - **`app/components/home/`** — the homepage sections (`Hero`, `OperatingAtScale`,
   `Outcomes`, `HowILead`, `TrackRecord`, `Range`, `Writing`, `Book`,
-  `SiteNav`, `SiteFooter`) plus `RevealController` (scroll-reveal animations)
-  and `data.js` (all section content: stats, cards, links).
-- **`app/books/out-of-the-fish-tank/page.js`** — standalone book landing page
-  with its own typographic brand and JSON-LD structured data.
+  `SiteNav`, `SiteFooter`) plus `RevealController` (scroll-reveal animations),
+  `ui.jsx` (shared layout classes and the section heading) and `data.js` (all
+  section content: stats, cards, links).
+- **`app/books/out-of-the-fish-tank/`** — standalone book landing page with its
+  own typographic brand, its own fonts module, and JSON-LD structured data.
 - **`app/layout.js`** — root layout, global metadata, and Open Graph tags.
-- **`app/fonts.js`** — Google fonts via `next/font` (Hanken Grotesk, Newsreader,
-  and Space Mono for the site; Oswald and Spectral for the book page).
+- **`app/fonts.js`** — Google fonts via `next/font` for the site (Hanken Grotesk,
+  Big Shoulders Display, IBM Plex Mono).
 - **`public/`** — static assets (portrait, book cover, résumé PDF, OG image).
+- **`design/`** — sources for the social card and app icons; not deployed.
 
 ## Editing content
 
@@ -47,6 +49,7 @@ updates the corresponding sections without touching component markup.
 
 ## Deployment
 
-Deployed via Firebase Hosting's Next.js framework backend (region
-`us-central1`) against the `toddalbert-com` project (see `firebase.json` /
-`.firebaserc`). The app is server-rendered, not a static export.
+A static export: `npm run build` writes plain HTML to `out/`, and
+`npm run deploy` publishes that folder to Firebase Hosting (project
+`toddalbert-com`, see `firebase.json` / `.firebaserc`). Nothing is rendered on a
+server.

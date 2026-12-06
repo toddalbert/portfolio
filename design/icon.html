@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Icon source — toddalbert.com</title>
+<!--
+  Source for app/icon.png, app/apple-icon.png and app/favicon.ico. Not deployed.
+  The "T" and its square full stop sit on a 16-unit grid (32px cells), so every
+  edge lands on a whole pixel at 16, 32 and 48px.
+
+  Regenerate from the repo root (needs Pillow for the .ico and the 180px resize;
+  the throwaway profile keeps headless Chrome away from an open browser):
+
+    shot() { "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless=new \
+      --user-data-dir="$(mktemp -d)" --hide-scrollbars --force-device-scale-factor=1 \
+      --window-size=512,512 --default-background-color="$1" --screenshot="$PWD/$2" \
+      "file://$PWD/design/icon.html"; }
+    shot 00000000 app/icon.png        # rounded tile, transparent corners
+    shot 06202fff app/apple-icon.png  # full-bleed square: iOS rounds it itself
+    python3 -c "from PIL import Image as I; i = I.open('app/icon.png'); s = [i.resize((n, n), I.BOX) for n in (48, 32, 16)]; s[0].save('app/favicon.ico', sizes=[x.size for x in s], append_images=s[1:]); I.open('app/apple-icon.png').convert('RGB').resize((180, 180), I.BOX).save('app/apple-icon.png')"
+-->
+<style>
+*{margin:0}
+html,body{width:100vw;height:100vh;overflow:hidden}
+svg{display:block;width:100vw;height:100vh}
+</style>
+</head>
+<body>
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+    <rect width="512" height="512" rx="112" fill="#06202F"/>
+    <path fill="#F3F9FC" d="M160 96h192v64h-64v256h-64V160h-64z"/>
+    <rect x="320" y="352" width="64" height="64" fill="#62C4EC"/>
+  </svg>
+</body>
+</html>

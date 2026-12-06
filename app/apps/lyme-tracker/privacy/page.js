@@ -20,15 +20,16 @@ export const metadata = {
 }
 
 const LAST_UPDATED = 'July 9, 2026'
-const EYEBROW = 'font-mono text-[12px] tracking-[0.16em] uppercase text-clay-ink'
+const EYEBROW =
+  "flex items-center gap-[10px] font-mono text-[12px] tracking-[0.06em] text-ice-muted before:content-[''] before:flex-none before:w-[9px] before:h-[9px] before:bg-ice-accent"
 
 function Section({ title, children }) {
   return (
     <section className='mt-12'>
-      <h2 className='font-newsreader font-medium text-[clamp(1.35rem,2.6vw,1.75rem)] leading-[1.15] text-umber'>
+      <h2 className='font-display font-extrabold uppercase text-[clamp(1.6rem,3.2vw,2.1rem)] leading-none tracking-[0.01em] text-ice-head'>
         {title}
       </h2>
-      <div className='mt-4 space-y-4 text-[1.05rem] leading-relaxed text-umber-body'>
+      <div className='mt-4 space-y-4 text-[1.05rem] leading-relaxed text-ice-body'>
         {children}
       </div>
     </section>
@@ -37,14 +38,14 @@ function Section({ title, children }) {
 
 export default function LymeTrackerPrivacyPage() {
   return (
-    <main className='font-hanken text-umber-body min-h-screen bg-paper'>
+    <main data-tone='dark' className='font-hanken text-ice-body min-h-screen bg-ice-bg antialiased'>
       {/* back to portfolio */}
-      <div className='border-b border-hair'>
+      <div className='border-b border-ice-rule'>
         <div className='max-w-3xl mx-auto px-6 py-4 flex items-center justify-between text-sm tracking-wide'>
-          <Link href='/' className='text-umber-soft hover:text-clay-ink transition-colors'>
+          <Link href='/' className='text-ice-muted hover:text-ice-head transition-colors'>
             ← Todd&nbsp;H.&nbsp;Albert
           </Link>
-          <span className='font-mono text-clay-ink uppercase tracking-[0.12em] text-xs'>
+          <span className='font-mono text-ice-accent uppercase tracking-[0.1em] text-xs'>
             Lyme Tracker
           </span>
         </div>
@@ -54,43 +55,43 @@ export default function LymeTrackerPrivacyPage() {
         {/* ===== Header ===== */}
         <header>
           <p className={`${EYEBROW} mb-5`}>Lyme Tracker</p>
-          <h1 className='font-newsreader font-medium text-[clamp(2.1rem,5vw,3rem)] leading-[1.05] tracking-tight text-umber'>
+          <h1 className='font-display font-black uppercase text-[clamp(3rem,9vw,5rem)] leading-[0.88] tracking-[0.004em] text-ice-head'>
             Privacy Policy
           </h1>
-          <div className='mt-6 w-16 h-px bg-clay' aria-hidden='true' />
-          <p className='mt-6 text-lg leading-relaxed text-umber-muted'>
+          <div className='mt-6 w-16 h-0.5 bg-ice-accent' aria-hidden='true' />
+          <p className='mt-6 text-lg leading-relaxed text-ice-muted'>
             Lyme Tracker is built on a simple principle: your health information
             is yours. It never leaves your phone, and it never comes to us.
           </p>
-          <p className='mt-4 font-mono text-[12px] tracking-[0.06em] uppercase text-umber-label'>
+          <p className='mt-4 font-mono text-[12px] tracking-[0.06em] uppercase text-ice-soft'>
             Last updated: {LAST_UPDATED}
           </p>
         </header>
 
         {/* ===== The short version ===== */}
-        <section className='mt-12 border border-hair-strong bg-paper-card rounded-[12px] px-7 py-7'>
-          <p className='font-mono uppercase tracking-[0.16em] text-xs text-umber mb-4'>
+        <section className='mt-12 border border-ice-rule2 bg-ice-panel px-7 py-7'>
+          <p className='font-mono uppercase tracking-[0.1em] text-xs text-ice-head mb-4'>
             The short version
           </p>
-          <ul className='space-y-3 text-[1.05rem] leading-relaxed text-umber-body'>
+          <ul className='space-y-3 text-[1.05rem] leading-relaxed text-ice-body'>
             <li className='flex gap-3'>
-              <span aria-hidden='true' className='mt-2 w-1.5 h-1.5 rounded-full bg-clay flex-none' />
+              <span aria-hidden='true' className='mt-2.5 w-1.5 h-1.5 bg-ice-accent flex-none' />
               <span>We don’t collect any personal information (PII).</span>
             </li>
             <li className='flex gap-3'>
-              <span aria-hidden='true' className='mt-2 w-1.5 h-1.5 rounded-full bg-clay flex-none' />
+              <span aria-hidden='true' className='mt-2.5 w-1.5 h-1.5 bg-ice-accent flex-none' />
               <span>We don’t collect your symptom data — or any data at all.</span>
             </li>
             <li className='flex gap-3'>
-              <span aria-hidden='true' className='mt-2 w-1.5 h-1.5 rounded-full bg-clay flex-none' />
+              <span aria-hidden='true' className='mt-2.5 w-1.5 h-1.5 bg-ice-accent flex-none' />
               <span>Everything you log stays on your device.</span>
             </li>
             <li className='flex gap-3'>
-              <span aria-hidden='true' className='mt-2 w-1.5 h-1.5 rounded-full bg-clay flex-none' />
+              <span aria-hidden='true' className='mt-2.5 w-1.5 h-1.5 bg-ice-accent flex-none' />
               <span>No account is required. There’s no sign-up and no login.</span>
             </li>
             <li className='flex gap-3'>
-              <span aria-hidden='true' className='mt-2 w-1.5 h-1.5 rounded-full bg-clay flex-none' />
+              <span aria-hidden='true' className='mt-2.5 w-1.5 h-1.5 bg-ice-accent flex-none' />
               <span>You control your data, your exports, and what you share with your doctor.</span>
             </li>
           </ul>
@@ -178,14 +179,14 @@ export default function LymeTrackerPrivacyPage() {
             Questions about this policy or about Lyme Tracker? Reach out to{' '}
             <a
               href='mailto:toddalbert@gmail.com'
-              className='text-clay-ink border-b border-clay-ink/60 pb-0.5 transition-colors hover:text-umber hover:border-umber'>
+              className='text-ice-accent border-b border-ice-accent/60 pb-0.5 transition-colors hover:text-ice-head hover:border-ice-head'>
               toddalbert@gmail.com
             </a>
             .
           </p>
         </Section>
 
-        <p className='mt-16 pt-8 border-t border-hair font-mono text-[12px] tracking-[0.03em] text-umber-faint'>
+        <p className='mt-16 pt-8 border-t border-ice-rule font-mono text-[12px] tracking-[0.03em] text-ice-soft'>
           © 2026 Todd Albert · Lyme Tracker
         </p>
       </article>

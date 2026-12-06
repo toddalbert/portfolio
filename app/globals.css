@@ -6,14 +6,74 @@ html {
   scroll-behavior: smooth;
 }
 
-/* 2026 warm-editorial redesign — paper background + terracotta selection */
+/* Ice Core tones. A band sets data-tone and Tailwind's ice-* colours read these
+   (as RGB channels, so opacity modifiers work). Dark is the site's canvas;
+   light bands opt in with data-tone='light'. */
+:root,
+[data-tone='dark'] {
+  --ice-bg: 6 32 47; /* #06202F */
+  --ice-panel: 12 43 61; /* #0C2B3D */
+  --ice-rule: 29 67 88; /* #1D4358 */
+  --ice-rule2: 47 94 120; /* #2F5E78 */
+  --ice-head: 243 249 252; /* #F3F9FC */
+  --ice-body: 199 216 225; /* #C7D8E1 */
+  --ice-muted: 168 192 206; /* #A8C0CE */
+  --ice-soft: 141 169 185; /* #8DA9B9 */
+  --ice-accent: 98 196 236; /* #62C4EC */
+  --ice-on-accent: 6 32 47; /* #06202F */
+}
+
+[data-tone='light'] {
+  --ice-bg: 242 246 249; /* #F2F6F9 */
+  --ice-panel: 255 255 255; /* #FFFFFF */
+  --ice-rule: 216 227 234; /* #D8E3EA */
+  --ice-rule2: 191 208 219; /* #BFD0DB */
+  --ice-head: 10 34 51; /* #0A2233 */
+  --ice-body: 36 56 74; /* #24384A */
+  --ice-muted: 74 96 114; /* #4A6072 */
+  --ice-soft: 91 112 131; /* #5B7083 */
+  --ice-accent: 14 114 171; /* #0E72AB */
+  --ice-on-accent: 255 255 255; /* #FFFFFF */
+}
+
 body {
-  background: #f4eee3;
+  background: #06202f;
 }
 
 ::selection {
+  background: rgb(var(--ice-accent));
+  color: rgb(var(--ice-on-accent));
+}
+
+[data-tone] :focus-visible {
+  outline: 2px solid rgb(var(--ice-accent));
+  outline-offset: 3px;
+}
+
+/* The book page keeps its own parchment canvas and terracotta selection. */
+body:has(main[data-page='book']) {
+  background: #f4eee3;
+}
+
+[data-page='book'] ::selection {
   background: #b45b3c;
   color: #f4eee3;
+}
+
+@layer utilities {
+  /* Edge fades for the hero portrait, which is screened onto the canvas. */
+  .fade-b {
+    -webkit-mask-image: linear-gradient(to bottom, #000 55%, transparent);
+    mask-image: linear-gradient(to bottom, #000 55%, transparent);
+  }
+  .fade-l {
+    -webkit-mask-image: linear-gradient(to right, transparent 0, #000 20%);
+    mask-image: linear-gradient(to right, transparent 0, #000 20%);
+  }
+  .fade-x {
+    -webkit-mask-image: linear-gradient(to right, transparent 0, #000 20%, #000 80%, transparent);
+    mask-image: linear-gradient(to right, transparent 0, #000 20%, #000 80%, transparent);
+  }
 }
 
 /* Scroll-reveal: elements are only hidden once the JS controller marks the

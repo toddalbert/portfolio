@@ -5,7 +5,7 @@ import { useEffect } from 'react'
 // Ports the scroll behavior from the Todd Albert.dc.html design handoff:
 //   • [data-reveal] elements fade + rise into view via IntersectionObserver
 //   • [data-count] numbers count up (easeOutCubic) the first time they appear
-//   • prefers-reduced-motion (and ?nomotion) shows everything immediately
+//   • prefers-reduced-motion shows everything immediately
 // Mounted once on the homepage. Server markup stays fully visible until this
 // runs, so no-JS visitors and crawlers always get the complete page.
 export default function RevealController() {

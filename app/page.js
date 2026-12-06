@@ -10,11 +10,14 @@ import Writing from './components/home/Writing'
 import Book from './components/home/Book'
 import SiteFooter from './components/home/SiteFooter'
 
-// 2026 warm-editorial homepage — executive-authority site per the
-// Todd Albert.dc.html design handoff. Sections run in narrative order.
+// Homepage — sections run in narrative order on the dark Ice Core canvas;
+// Outcomes and Writing are the light bands.
 export default function Home() {
   return (
-    <div className='font-hanken bg-paper text-umber-body overflow-x-hidden'>
+    <div
+      id='top'
+      data-tone='dark'
+      className='font-hanken bg-ice-bg text-ice-body text-[17px] leading-[1.6] antialiased overflow-x-clip'>
       <RevealController />
       <SiteNav />
       <main>

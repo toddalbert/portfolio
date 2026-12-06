@@ -1,72 +1,79 @@
 import { stats } from './data'
+import { SHELL, BTN } from './ui'
 
-// Hero — positioning statement, portrait, and the animated stat band.
+// Hero — the portrait fills the first screen beside the positioning statement,
+// with the stat strip along its foot. The photo is screened onto the navy
+// canvas, so its black studio backdrop disappears into the page.
+//
+// Sizes follow the viewport's height as well as its width (the 64px is the
+// nav), so headline, portrait and stats land together on one screen.
 export default function Hero() {
   return (
-    <header id='top' className='pt-[clamp(56px,9vw,104px)] pb-[clamp(40px,6vw,64px)]'>
-      <div className='max-w-shell mx-auto px-[clamp(22px,5vw,56px)]'>
-        <div className='flex flex-wrap md:flex-nowrap gap-[clamp(36px,5vw,60px)] items-center'>
-          {/* Statement */}
-          <div className='flex-1 basis-[460px] min-w-0 md:order-2'>
-            <span className='font-mono text-[12px] tracking-[0.16em] uppercase text-umber-soft'>
-              TWO-TIME FOUNDER-CTO · NOW VP OF ENGINEERING AT CYPHER LEARNING
-            </span>
-            <h1 className='font-newsreader font-medium text-[clamp(2.5rem,5.6vw,4.2rem)] leading-[1.04] tracking-[-0.018em] text-umber mt-[20px] mb-0 max-w-[16ch]'>
-              I own the technology call — and the <em className='italic text-clay'>numbers</em> it moves.
-            </h1>
-            <p className='mt-[26px] text-[1.16rem] leading-[1.6] text-umber-muted max-w-[52ch]'>
-              Two-time founder-CTO with P&L ownership. Today I lead <b className='text-umber font-semibold'>42 engineers across 8 countries</b>{' '}
-              on a multi-tenant SaaS platform serving <b className='text-umber font-semibold'>~2M monthly active users</b> and{' '}
-              <b className='text-umber font-semibold'>700+ enterprise customers</b>{' '}
-               — and I own the technology decisions that grow the business, not just keep it running.
-            </p>
-            <div className='flex flex-wrap gap-[12px] mt-[30px]'>
-              <a
-                href='#outcomes'
-                className='font-mono text-[13px] tracking-[0.02em] px-[22px] py-[13px] rounded-[3px] no-underline bg-umber text-paper border border-umber transition-colors hover:bg-[#3a3026] hover:border-[#3a3026] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-clay focus-visible:ring-offset-2 focus-visible:ring-offset-paper'>
-                Selected outcomes
-              </a>
-            </div>
-          </div>
+    <header className='relative overflow-hidden bg-ice-bg [--stats-h:clamp(92px,min(10vw,15vh),136px)] md:grid md:grid-rows-[1fr_auto] md:min-h-[min(calc(100vh_-_64px),836px,74vw)]'>
+      <figure className='relative z-[1] overflow-hidden bg-ice-bg md:absolute md:top-0 md:right-0 md:bottom-[var(--stats-h)] min-[1521px]:right-[calc(50vw_-_760px)]'>
+        <img
+          src='/todd-headshot.jpg'
+          alt='Todd H. Albert'
+          width={1122}
+          height={1402}
+          className='block w-full h-auto aspect-[1122/1402] grayscale contrast-[1.05] mix-blend-screen fade-b md:w-auto md:h-full md:max-w-none md:fade-l min-[1521px]:fade-x'
+        />
+        <figcaption className='hidden md:block absolute right-[clamp(20px,4vw,48px)] bottom-4 font-mono text-[11px] tracking-[0.04em] leading-[1.5] text-right text-ice-muted'>
+          <span className='block'>Todd H. Albert, Ph.D.</span>
+          <span className='block'>Boynton Beach, FL</span>
+        </figcaption>
+      </figure>
 
-          {/* Portrait */}
-          <figure className='flex-[0_1_330px] m-0 max-w-[330px] md:order-1'>
-            <div className='border border-hair-strong rounded-[12px] overflow-hidden bg-paper-card shadow-[0_1px_2px_rgba(40,31,23,.05),0_24px_54px_rgba(40,31,23,.13)]'>
-              <div className='relative aspect-[4/5] bg-paper-portrait'>
-                <div
-                  aria-hidden='true'
-                  className='absolute inset-0 flex flex-col items-center justify-center gap-[10px]'>
-                  <div className='font-newsreader text-[3.2rem] text-umber-placeholder'>THA</div>
-                  <div className='font-mono text-[11px] tracking-[0.16em] text-umber-label'>PORTRAIT</div>
-                </div>
-                <img
-                  src='/todd-headshot.jpg'
-                  alt='Todd H. Albert'
-                  className='absolute inset-0 w-full h-full object-cover object-[center_top]'
-                />
-              </div>
-              <figcaption className='flex justify-between gap-2 px-[16px] py-[13px] border-t border-hair font-mono text-[11px] tracking-[0.03em] text-umber-soft'>
-                <span className='text-umber'>Todd H. Albert, Ph.D.</span>
-                <span>Boynton Beach, FL</span>
-              </figcaption>
-            </div>
-          </figure>
+      <div className={`${SHELL} md:flex md:items-end md:w-full`}>
+        <div className='relative z-[2] -mt-[24vw] pb-[clamp(24px,3vw,40px)] md:mt-0 md:pt-[clamp(20px,2.6vw,36px)] md:max-w-[min(70%,900px)]'>
+          <p className='font-mono text-[11.5px] tracking-[0.12em] uppercase text-ice-muted'>
+            Two-time founder-CTO <span aria-hidden='true'>·</span> Now VP of Engineering at CYPHER Learning
+          </p>
+          <h1 className='mt-[clamp(14px,1.8vw,24px)] font-display font-black uppercase whitespace-nowrap text-[length:clamp(32px,11.2vw,80px)] leading-[0.86] tracking-[0.004em] text-ice-head md:text-[length:clamp(40px,min(7vw,calc(24vh_-_111px)),104px)]'>
+            I own the <br />
+            technology call — <br />
+            and the{' '}
+            <mark className='inline-block px-[0.11em] pt-[0.05em] pb-[0.03em] leading-[0.8] bg-ice-accent text-ice-on-accent'>
+              numbers
+            </mark>{' '}
+            <br />
+            it moves.
+          </h1>
+          <p className='mt-[clamp(16px,2vw,28px)] text-[clamp(15.5px,1.35vw,19px)] text-ice-muted [&_b]:font-semibold [&_b]:text-ice-head md:max-w-[min(56ch,50vw)]'>
+            Two-time founder-CTO with P&L ownership. Today I lead <b>42 engineers across 8 countries</b> on a
+            multi-tenant SaaS platform serving <b>~2M monthly active users</b> and{' '}
+            <b>700+ enterprise customers</b> — and I own the technology decisions that grow the business, not just
+            keep it running.
+          </p>
+          <p className='mt-[clamp(16px,2vw,26px)]'>
+            <a href='#outcomes' className={BTN}>
+              Selected outcomes
+            </a>
+          </p>
         </div>
+      </div>
 
-        {/* Stat band */}
-        <div
-          id='scale'
-          data-reveal
-          className='mt-[clamp(44px,6vw,68px)] grid grid-cols-[repeat(auto-fit,minmax(190px,1fr))] gap-px bg-hair border border-hair rounded-[12px] overflow-hidden'>
+      {/* Stat strip */}
+      <div className='relative z-[2] border-t border-ice-rule md:h-[var(--stats-h)]'>
+        <div data-reveal className={`${SHELL} grid grid-cols-2 md:grid-cols-4 md:h-full`}>
           {stats.map((s) => (
-            <div key={s.label} className='bg-paper-card px-[24px] py-[26px]'>
-              <div className='font-newsreader font-medium text-[clamp(2rem,3.4vw,2.7rem)] leading-none text-clay'>
-                <span data-count={s.count} data-suffix={s.suffix}>
+            <div
+              key={s.label}
+              className='flex items-center gap-[clamp(8px,1.1vw,16px)] border-ice-rule max-md:py-4 max-md:even:pl-[14px] max-md:even:border-l max-md:[&:nth-child(n+3)]:border-t md:pl-[clamp(12px,1.8vw,28px)] md:border-l md:first:pl-0 md:first:border-l-0'>
+              {/* The hidden copy holds the final width while the number counts up. */}
+              <div className='inline-grid font-display font-extrabold text-[clamp(34px,5vw,72px)] leading-none text-ice-head'>
+                <span aria-hidden='true' className='invisible [grid-area:1/1]'>
+                  {s.count}
+                  {s.suffix}
+                </span>
+                <span className='[grid-area:1/1]' data-count={s.count} data-suffix={s.suffix}>
                   {s.count}
                   {s.suffix}
                 </span>
               </div>
-              <div className='font-mono text-[11px] tracking-[0.1em] uppercase text-umber-soft mt-[12px]'>{s.label}</div>
+              <div className='max-w-[13ch] font-mono text-[clamp(10px,0.82vw,11.5px)] tracking-[0.1em] leading-[1.4] uppercase text-ice-muted'>
+                {s.label}
+              </div>
             </div>
           ))}
         </div>

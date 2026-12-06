@@ -48,26 +48,27 @@ via `npm run deploy` (`firebase deploy`, project `toddalbert-com` — see
 Next.js 13 App Router. Routes:
 
 - **`app/page.js`** — the homepage. A thin orchestrator that renders the
-  `app/components/home/*` sections in narrative order inside a single warm
-  "paper" theme wrapper.
+  `app/components/home/*` sections in narrative order on the dark Ice Core
+  canvas (`data-tone='dark'` on the wrapper).
 - **`app/books/out-of-the-fish-tank/page.js`** — a standalone landing page for
   the book _Out of the Fish Tank_, with its own literary brand (parchment /
   oxblood palette, Oswald + Spectral) and JSON-LD `Book` structured data.
-  Intentionally separate from the portfolio's visual language.
+  Intentionally separate from the portfolio's visual language (Styling explains
+  how it stays separate).
 - **`app/apps/lyme-tracker/privacy/page.js`** — the privacy policy for the
   Lyme Tracker mobile app (URL `/apps/lyme-tracker/privacy`). A self-contained,
-  no-JS static page in the site's warm-editorial theme; linked unobtrusively
+  no-JS static page on the site's dark Ice Core canvas; linked unobtrusively
   from the homepage footer. States that the app collects no PII or data and
   keeps everything on-device.
 - **`app/apps/gi-track/privacy/page.js`** — the privacy policy for the GI Track
   mobile app (URL `/apps/gi-track/privacy`). Same self-contained, no-JS static
-  page pattern and warm-editorial theme as the Lyme Tracker policy; also linked
+  page pattern and dark Ice Core canvas as the Lyme Tracker policy; also linked
   from the homepage footer. States that the app collects no data, keeps
   everything in a local on-device database, and only exports (backup, doctor
   report, photos) when the user explicitly chooses.
 - **`app/apps/silly-shooter/privacy/page.js`** — the privacy policy for the
   Silly Shooter iOS game (URL `/apps/silly-shooter/privacy`). Same
-  self-contained, no-JS static page pattern and warm-editorial theme as the
+  self-contained, no-JS static page pattern and dark Ice Core canvas as the
   other two policies; also linked from the homepage footer. States that the
   game collects nothing, makes no network connections at all (it plays fully
   offline), has no ads or in-app purchases, and stores only game progress
@@ -84,6 +85,16 @@ is a presentational component; **content lives in `data.js`** (stats, leadership
 cards, track-record rows, writing links, nav links, footer links, résumé /
 LinkedIn URLs). To change copy or links, edit `data.js` — not the markup.
 
+`ui.jsx` holds what the sections share: the layout class strings (`SHELL`,
+`SECTION`, `SPLIT`, `COLUMN`, `LABEL`, `BTN`) and the `SectionHead` and `Rows`
+components. Outcomes and Writing are the light bands (see Styling).
+
+The hero is built to land on one screen: its headline size, min-height and stat
+strip follow the viewport's height as well as its width (`100vh − 64px` is the
+screen minus the sticky nav). The portrait is screened onto the navy
+(`mix-blend-screen`), which works because the photo has a black studio backdrop;
+a replacement photo needs one too.
+
 ### Scroll animations — `RevealController.jsx`
 
 A single client component mounted on the homepage. It uses an
@@ -93,21 +104,35 @@ A single client component mounted on the homepage. It uses an
 - `data-count` (+ optional `data-suffix`, `data-dec`) — number counts up once.
 
 Server markup renders fully visible; the controller only enhances it, so no-JS
-visitors and crawlers get the complete page. `prefers-reduced-motion` (or a
-`?nomotion` query) shows everything immediately with final counts. The reveal
-CSS (`.reveal-ready`, `.is-in`, `rise` keyframe) lives in `globals.css` /
-`tailwind.config.js`.
+visitors and crawlers get the complete page. `prefers-reduced-motion` shows
+everything immediately with final counts; pass `--force-prefers-reduced-motion`
+to headless-Chrome captures, which otherwise catch the counters at 0 and leave
+unrevealed sections blank. The reveal CSS (`.reveal-ready`, `.is-in`, `rise`
+keyframe) lives in `globals.css` / `tailwind.config.js`.
 
 ## Styling
 
-- **Tailwind CSS** with a custom warm-editorial theme in `tailwind.config.js`:
-  color scales `paper`, `umber`, `clay`, `hair`; `max-w-shell` (1180px content
-  column); font families `font-hanken`, `font-newsreader`, `font-mono`.
-- **Fonts** (`app/fonts.js`, via `next/font/google`): `hankenGrotesk` (body/UI),
-  `newsreader` (serif headings + italic accents), `spaceMono` (mono eyebrows) for
-  the main site; `oswald` + `spectral` for the book page. Fonts are exposed as
-  CSS variables on `<body>` and consumed through the Tailwind family utilities.
-- Heavy use of arbitrary values with `clamp()` for fluid type and spacing.
+- **Ice Core tones.** `globals.css` defines the palette twice, as RGB-channel CSS
+  variables (`--ice-bg`, `--ice-head`, `--ice-accent`, …): deep navy under
+  `:root, [data-tone='dark']`, pale ice under `[data-tone='light']`.
+  `tailwind.config.js` maps them to the `ice-*` colors (`bg-ice-bg`,
+  `text-ice-head`, `border-ice-rule`, `bg-ice-accent text-ice-on-accent`, opacity
+  modifiers included), so one set of classes renders correctly on either tone. A
+  section becomes a light band by taking `data-tone='light'`. Each Ice Core page
+  sets `data-tone` on its root element, which also scopes the focus ring.
+- **Type** (`app/fonts.js`, via `next/font/google`): `hankenGrotesk` (body/UI,
+  `font-hanken`), `bigShoulders` (Big Shoulders Display 800/900 for the uppercase
+  poster headings, `font-display`), `plexMono` (IBM Plex Mono labels,
+  `font-mono`). Fonts are exposed as CSS variables on `<body>`.
+- **The book page keeps its own look.** Its fonts (`oswald`, `spectral`,
+  `spaceMono`) live in `app/books/out-of-the-fish-tank/fonts.js`, so only that
+  route preloads them; `spaceMono` rebinds `--font-mono` inside the page's
+  `<main data-page='book'>`. The warm `paper` / `umber` / `clay` / `hair` colors
+  in `tailwind.config.js` exist for that page alone, and `globals.css` restores
+  its parchment body background and terracotta selection through
+  `data-page='book'`.
+- `max-w-shell` is the 1360px content column. Heavy use of arbitrary values with
+  `clamp()` for fluid type and spacing.
 - Path alias `@/*` maps to the project root (see `jsconfig.json`).
 
 ## Assets
@@ -117,3 +142,9 @@ CSS (`.reveal-ready`, `.is-in`, `rise` keyframe) lives in `globals.css` /
 `toddalbert-og-image.png` (social card), `Albert-Todd-resume-Dec-2026.pdf`.
 App icons (`app/icon.png`, `app/apple-icon.png`, `app/favicon.ico`) are picked
 up automatically by Next's metadata conventions.
+
+`design/` holds the sources for the rendered brand assets and is not deployed:
+`og-card.html` renders the social card, `icon.html` the three app icons. Each
+file's header comment has its regeneration command. The social card repeats the
+four hero stats from `data.js`, so a stat change means editing `og-card.html`
+and re-rendering it too.

@@ -20,15 +20,16 @@ export const metadata = {
 }
 
 const LAST_UPDATED = 'July 13, 2026'
-const EYEBROW = 'font-mono text-[12px] tracking-[0.16em] uppercase text-clay-ink'
+const EYEBROW =
+  "flex items-center gap-[10px] font-mono text-[12px] tracking-[0.06em] text-ice-muted before:content-[''] before:flex-none before:w-[9px] before:h-[9px] before:bg-ice-accent"
 
 function Section({ title, children }) {
   return (
     <section className='mt-12'>
-      <h2 className='font-newsreader font-medium text-[clamp(1.35rem,2.6vw,1.75rem)] leading-[1.15] text-umber'>
+      <h2 className='font-display font-extrabold uppercase text-[clamp(1.6rem,3.2vw,2.1rem)] leading-none tracking-[0.01em] text-ice-head'>
         {title}
       </h2>
-      <div className='mt-4 space-y-4 text-[1.05rem] leading-relaxed text-umber-body'>
+      <div className='mt-4 space-y-4 text-[1.05rem] leading-relaxed text-ice-body'>
         {children}
       </div>
     </section>
@@ -37,14 +38,14 @@ function Section({ title, children }) {
 
 export default function GITrackPrivacyPage() {
   return (
-    <main className='font-hanken text-umber-body min-h-screen bg-paper'>
+    <main data-tone='dark' className='font-hanken text-ice-body min-h-screen bg-ice-bg antialiased'>
       {/* back to portfolio */}
-      <div className='border-b border-hair'>
+      <div className='border-b border-ice-rule'>
         <div className='max-w-3xl mx-auto px-6 py-4 flex items-center justify-between text-sm tracking-wide'>
-          <Link href='/' className='text-umber-soft hover:text-clay-ink transition-colors'>
+          <Link href='/' className='text-ice-muted hover:text-ice-head transition-colors'>
             ← Todd&nbsp;H.&nbsp;Albert
           </Link>
-          <span className='font-mono text-clay-ink uppercase tracking-[0.12em] text-xs'>
+          <span className='font-mono text-ice-accent uppercase tracking-[0.1em] text-xs'>
             GI Track
           </span>
         </div>
@@ -54,47 +55,47 @@ export default function GITrackPrivacyPage() {
         {/* ===== Header ===== */}
         <header>
           <p className={`${EYEBROW} mb-5`}>GI Track</p>
-          <h1 className='font-newsreader font-medium text-[clamp(2.1rem,5vw,3rem)] leading-[1.05] tracking-tight text-umber'>
+          <h1 className='font-display font-black uppercase text-[clamp(3rem,9vw,5rem)] leading-[0.88] tracking-[0.004em] text-ice-head'>
             Privacy Policy
           </h1>
-          <div className='mt-6 w-16 h-px bg-clay' aria-hidden='true' />
-          <p className='mt-6 text-lg leading-relaxed text-umber-muted'>
+          <div className='mt-6 w-16 h-0.5 bg-ice-accent' aria-hidden='true' />
+          <p className='mt-6 text-lg leading-relaxed text-ice-muted'>
             GI Track is designed to be private by default. Your health
             information is yours: it stays on your phone, and it never comes to
             us.
           </p>
-          <p className='mt-4 font-mono text-[12px] tracking-[0.06em] uppercase text-umber-label'>
+          <p className='mt-4 font-mono text-[12px] tracking-[0.06em] uppercase text-ice-soft'>
             Last updated: {LAST_UPDATED}
           </p>
         </header>
 
         {/* ===== The short version ===== */}
-        <section className='mt-12 border border-hair-strong bg-paper-card rounded-[12px] px-7 py-7'>
-          <p className='font-mono uppercase tracking-[0.16em] text-xs text-umber mb-4'>
+        <section className='mt-12 border border-ice-rule2 bg-ice-panel px-7 py-7'>
+          <p className='font-mono uppercase tracking-[0.1em] text-xs text-ice-head mb-4'>
             The short version
           </p>
-          <ul className='space-y-3 text-[1.05rem] leading-relaxed text-umber-body'>
+          <ul className='space-y-3 text-[1.05rem] leading-relaxed text-ice-body'>
             <li className='flex gap-3'>
-              <span aria-hidden='true' className='mt-2 w-1.5 h-1.5 rounded-full bg-clay flex-none' />
+              <span aria-hidden='true' className='mt-2.5 w-1.5 h-1.5 bg-ice-accent flex-none' />
               <span>
                 GI Track does not collect, transmit, sell, or share any of your
                 data.
               </span>
             </li>
             <li className='flex gap-3'>
-              <span aria-hidden='true' className='mt-2 w-1.5 h-1.5 rounded-full bg-clay flex-none' />
+              <span aria-hidden='true' className='mt-2.5 w-1.5 h-1.5 bg-ice-accent flex-none' />
               <span>Everything you log stays on your device.</span>
             </li>
             <li className='flex gap-3'>
-              <span aria-hidden='true' className='mt-2 w-1.5 h-1.5 rounded-full bg-clay flex-none' />
+              <span aria-hidden='true' className='mt-2.5 w-1.5 h-1.5 bg-ice-accent flex-none' />
               <span>No account is required. There’s no sign-up and no login.</span>
             </li>
             <li className='flex gap-3'>
-              <span aria-hidden='true' className='mt-2 w-1.5 h-1.5 rounded-full bg-clay flex-none' />
+              <span aria-hidden='true' className='mt-2.5 w-1.5 h-1.5 bg-ice-accent flex-none' />
               <span>There are no servers, no analytics, and no tracking.</span>
             </li>
             <li className='flex gap-3'>
-              <span aria-hidden='true' className='mt-2 w-1.5 h-1.5 rounded-full bg-clay flex-none' />
+              <span aria-hidden='true' className='mt-2.5 w-1.5 h-1.5 bg-ice-accent flex-none' />
               <span>
                 Data leaves your device only when you explicitly choose to
                 export it.
@@ -109,7 +110,7 @@ export default function GITrackPrivacyPage() {
             Everything you enter — meals and food tags, bowel movements,
             symptoms and severity, medications and supplements, notes, optional
             meal photos, and your app settings — is stored{' '}
-            <strong className='font-semibold text-umber'>
+            <strong className='font-semibold text-ice-head'>
               only in a local database on your device
             </strong>
             . GI Track has no user accounts, no servers, and makes no network
@@ -128,31 +129,31 @@ export default function GITrackPrivacyPage() {
         <Section title='When data leaves your device'>
           <p>
             Data leaves your device{' '}
-            <strong className='font-semibold text-umber'>
+            <strong className='font-semibold text-ice-head'>
               only when you explicitly choose to export it
             </strong>
             , using one of these features:
           </p>
           <ul className='space-y-3 pl-1'>
             <li className='flex gap-3'>
-              <span aria-hidden='true' className='mt-2 w-1.5 h-1.5 rounded-full bg-clay flex-none' />
+              <span aria-hidden='true' className='mt-2.5 w-1.5 h-1.5 bg-ice-accent flex-none' />
               <span>
-                <strong className='font-semibold text-umber'>Backup</strong> —
+                <strong className='font-semibold text-ice-head'>Backup</strong> —
                 writes your data to a file you save or share via the system share
                 sheet.
               </span>
             </li>
             <li className='flex gap-3'>
-              <span aria-hidden='true' className='mt-2 w-1.5 h-1.5 rounded-full bg-clay flex-none' />
+              <span aria-hidden='true' className='mt-2.5 w-1.5 h-1.5 bg-ice-accent flex-none' />
               <span>
-                <strong className='font-semibold text-umber'>Doctor report</strong>{' '}
+                <strong className='font-semibold text-ice-head'>Doctor report</strong>{' '}
                 — generates a PDF you share or email.
               </span>
             </li>
             <li className='flex gap-3'>
-              <span aria-hidden='true' className='mt-2 w-1.5 h-1.5 rounded-full bg-clay flex-none' />
+              <span aria-hidden='true' className='mt-2.5 w-1.5 h-1.5 bg-ice-accent flex-none' />
               <span>
-                <strong className='font-semibold text-umber'>Photos</strong> —
+                <strong className='font-semibold text-ice-head'>Photos</strong> —
                 meal photos you attach are read from your photo library with your
                 permission and stored locally.
               </span>
@@ -168,7 +169,7 @@ export default function GITrackPrivacyPage() {
         <Section title='Notifications'>
           <p>
             If you enable the daily reminder, GI Track schedules a{' '}
-            <strong className='font-semibold text-umber'>local</strong>{' '}
+            <strong className='font-semibold text-ice-head'>local</strong>{' '}
             notification on your device. No information is sent off the device to
             do this.
           </p>
@@ -201,14 +202,14 @@ export default function GITrackPrivacyPage() {
             Questions about privacy or about GI Track? Reach out to{' '}
             <a
               href='mailto:toddalbert@gmail.com'
-              className='text-clay-ink border-b border-clay-ink/60 pb-0.5 transition-colors hover:text-umber hover:border-umber'>
+              className='text-ice-accent border-b border-ice-accent/60 pb-0.5 transition-colors hover:text-ice-head hover:border-ice-head'>
               toddalbert@gmail.com
             </a>
             .
           </p>
         </Section>
 
-        <p className='mt-16 pt-8 border-t border-hair font-mono text-[12px] tracking-[0.03em] text-umber-faint'>
+        <p className='mt-16 pt-8 border-t border-ice-rule font-mono text-[12px] tracking-[0.03em] text-ice-soft'>
           © 2026 Todd Albert · GI Track
         </p>
       </article>

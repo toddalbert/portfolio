@@ -1,7 +1,6 @@
-// Content for the 2026 warm-editorial homepage.
-// Ported verbatim from the design handoff (Todd Albert.dc.html). Prose with
-// inline emphasis lives in the section components; the repeated, structured
-// content (stats, cards, list rows) lives here.
+// Content for the homepage. Prose with inline emphasis lives in the section
+// components; the repeated, structured content (stats, cards, list rows) lives
+// here.
 
 // Newest résumé actually present in /public (spec linked a stale May file).
 export const RESUME_URL = '/Albert-Todd-resume-Dec-2026.pdf'
@@ -25,14 +24,14 @@ export const stats = [
 
 // 01 — Operating at scale: definition-list rows.
 export const scaleRows = [
-  { label: 'Scale', text: '~2M monthly active users on a single multi-tenant platform', faint: '— traffic that doesn\'t pause for deploys.' },
+  { label: 'Scale', text: '~2M monthly active users on a single multi-tenant platform', faint: '— traffic that doesn’t pause for deploys.' },
   { label: 'Customers', text: '700+ enterprises on shared infrastructure — one platform, many tenants.' },
   { label: 'Reliability', text: 'Uptime and performance held steady as both load and the customer base grow.' },
   { label: 'Team', text: '42 engineers across 8 countries, organized to ship as one.' },
   { label: 'Delivery', text: 'Velocity and stability run as one goal — enforced through review and quality gates, not traded against each other.' },
 ]
 
-// 02 — Selected outcomes: dark cards.
+// 02 — Selected outcomes.
 export const outcomes = [
   {
     num: '01',
@@ -48,7 +47,7 @@ export const outcomes = [
     num: '02',
     context: 'ENG LEADERSHIP · SITE IMPACT',
     title: 'Rebuilding Delivery & Infrastructure Under Pressure',
-    body: 'Turned around a cloud-native AdTech platform under deadline pressure — multi-region availability, SRE/DevOps discipline, CI/CD, and observability built into the team\'s habits.',
+    body: 'Turned around a cloud-native AdTech platform under deadline pressure — multi-region availability, SRE/DevOps discipline, CI/CD, and observability built into the team’s habits.',
     metrics: [
       { n: '$6.8M', l: 'turnaround' },
       { n: '$600K/yr', l: 'est. savings' },
@@ -66,22 +65,23 @@ export const outcomes = [
   },
 ]
 
-// 03 — How I lead: principle cards.
+// 03 — How I lead: three principles. Each heading is set as a large verb
+// followed by the rest of the phrase ("Set" + "the standard").
 export const leadCards = [
   {
-    tag: '→ set',
-    title: 'Set the standard',
-    body: 'The teams I lead understand a system\'s production behavior before they touch it. I build that discipline into how the org works — ownership, review, and the expectation that you explain a system before you change it.',
+    verb: 'Set',
+    rest: 'the standard',
+    body: 'The teams I lead understand a system’s production behavior before they touch it. I build that discipline into how the org works — ownership, review, and the expectation that you explain a system before you change it.',
   },
   {
-    tag: '→ aim',
-    title: 'Aim the team at the signal',
+    verb: 'Aim',
+    rest: 'the team at the signal',
     body: 'I point engineers at what actually moves the business — reliability, latency under load, the growth curve — so effort lands on root causes instead of symptoms.',
   },
   {
-    tag: '→ own',
-    title: 'Own the outcome',
-    body: 'The result is a platform that scales without drama, run by a team that knows why it behaves the way it does. I\'m accountable for that result, and I build the people who sustain it.',
+    verb: 'Own',
+    rest: 'the outcome',
+    body: 'The result is a platform that scales without drama, run by a team that knows why it behaves the way it does. I’m accountable for that result, and I build the people who sustain it.',
   },
 ]
 
@@ -105,7 +105,7 @@ export const rangeCards = [
   {
     meta: '30 years',
     title: 'Software & engineering leadership',
-    body: 'AI, mobile, games, AR/VR, e-commerce, blockchain — Principal, VP, CTO. If it ships, I\'ve led the team that built and scaled it.',
+    body: 'AI, mobile, games, AR/VR, e-commerce, blockchain — Principal, VP, CTO. If it ships, I’ve led the team that built and scaled it.',
     takeaway: '→ the core of the work',
   },
   {
@@ -120,7 +120,7 @@ export const rangeCards = [
 export const writingCards = [
   {
     kind: 'Essay',
-    title: 'Your Customers Don\'t Want Your AI Assistant',
+    title: 'Your Customers Don’t Want Your AI Assistant',
     body: 'Why proximity to customer data — not the model — is the moat for software companies competing with the labs.',
     cta: 'Read on Impact Velocity ↗',
     href: 'https://impactvelocity.studio/notes/your-customers-dont-want-your-ai-assistant',

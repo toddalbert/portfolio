@@ -1,58 +1,51 @@
 import Link from 'next/link'
 import { footerLinks } from './data'
+import { SHELL, LABEL } from './ui'
 
-// Contact footer — dark, with social/résumé links.
+const PRIVACY_LINK =
+  'underline decoration-ice-rule2 underline-offset-2 transition-colors hover:text-ice-head'
+
+// Contact footer — social/résumé links, the wordmark, and the fine print.
 export default function SiteFooter() {
   return (
     <footer
       id='contact'
       aria-labelledby='contact-h'
-      className='bg-night text-night-text pt-[clamp(56px,8vw,84px)] pb-[clamp(40px,5vw,56px)]'>
-      <div className='max-w-shell mx-auto px-[clamp(22px,5vw,56px)]'>
-        <div className='flex flex-wrap justify-between gap-[32px] items-end'>
-          <div>
-            <span
-              id='contact-h'
-              className='block font-mono text-[12px] tracking-[0.16em] uppercase text-night-label'>
-              Contact
-            </span>
-            <div className='flex flex-wrap gap-[10px] mt-[22px]'>
-              {footerLinks.map((l) => (
-                <a
-                  key={l.label}
-                  href={l.href}
-                  target='_blank'
-                  rel='noopener'
-                  className='font-mono text-[12.5px] no-underline text-night-muted px-[15px] py-[9px] border border-night-line rounded-[3px] transition-colors hover:border-clay-light hover:text-clay-glow focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-clay-light focus-visible:ring-offset-2 focus-visible:ring-offset-night'>
-                  {l.label}
-                </a>
-              ))}
-            </div>
-          </div>
-          <div className='flex items-center gap-[10px] font-newsreader text-[1.05rem] text-night-muted'>
-            <span aria-hidden='true' className='w-2 h-2 rounded-full bg-clay flex-none motion-safe:animate-thapulse' />
-            toddalbert.com
+      className='bg-ice-bg text-ice-body border-t border-ice-rule scroll-mt-[48px]'>
+      <div className={`${SHELL} grid gap-7 pt-[clamp(44px,6vw,80px)] pb-7 md:grid-cols-[1fr_auto] md:items-end`}>
+        <div>
+          <span id='contact-h' className={LABEL}>
+            Contact
+          </span>
+          <div className='mt-[18px] flex flex-wrap gap-[10px] font-mono text-[12.5px] text-ice-muted'>
+            {footerLinks.map((l) => (
+              <a
+                key={l.label}
+                href={l.href}
+                target='_blank'
+                rel='noopener'
+                className='px-[15px] py-[9px] border border-ice-rule2 no-underline transition-colors hover:border-ice-accent hover:text-ice-head'>
+                {l.label}
+              </a>
+            ))}
           </div>
         </div>
-        <div className='mt-[44px] pt-[22px] border-t border-night-line flex justify-between flex-wrap gap-[12px] font-mono text-[12px] tracking-[0.03em] text-night-faint'>
+        <div className='font-display font-black uppercase text-[clamp(40px,6.4vw,96px)] leading-[0.86] text-ice-head md:text-right'>
+          Todd H. Albert
+        </div>
+        <div className='flex flex-wrap justify-between gap-x-6 gap-y-2 pt-5 border-t border-ice-rule font-mono text-[12px] text-ice-soft md:col-span-2'>
           <span>
             © 2026 Todd Albert
-            <span aria-hidden='true' className='mx-[8px] text-night-line'>·</span>
-            <Link
-              href='/apps/lyme-tracker/privacy'
-              className='text-night-faint underline decoration-night-line underline-offset-2 transition-colors hover:text-night-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-clay-light focus-visible:ring-offset-2 focus-visible:ring-offset-night'>
+            <span aria-hidden='true' className='mx-[8px] text-ice-rule2'>·</span>
+            <Link href='/apps/lyme-tracker/privacy' className={PRIVACY_LINK}>
               Lyme Tracker Privacy
             </Link>
-            <span aria-hidden='true' className='mx-[8px] text-night-line'>·</span>
-            <Link
-              href='/apps/gi-track/privacy'
-              className='text-night-faint underline decoration-night-line underline-offset-2 transition-colors hover:text-night-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-clay-light focus-visible:ring-offset-2 focus-visible:ring-offset-night'>
+            <span aria-hidden='true' className='mx-[8px] text-ice-rule2'>·</span>
+            <Link href='/apps/gi-track/privacy' className={PRIVACY_LINK}>
               GI Track Privacy
             </Link>
-            <span aria-hidden='true' className='mx-[8px] text-night-line'>·</span>
-            <Link
-              href='/apps/silly-shooter/privacy'
-              className='text-night-faint underline decoration-night-line underline-offset-2 transition-colors hover:text-night-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-clay-light focus-visible:ring-offset-2 focus-visible:ring-offset-night'>
+            <span aria-hidden='true' className='mx-[8px] text-ice-rule2'>·</span>
+            <Link href='/apps/silly-shooter/privacy' className={PRIVACY_LINK}>
               Silly Shooter Privacy
             </Link>
           </span>

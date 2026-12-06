@@ -15,7 +15,7 @@ export default function Hero() {
               I own the technology call — and the <em className='italic text-clay'>numbers</em> it moves.
             </h1>
             <p className='mt-[26px] text-[1.16rem] leading-[1.6] text-umber-muted max-w-[52ch]'>
-              Two-time founder-CTO with P&L ownership. Today I lead <b className='text-umber font-semibold'>~30 engineers across 6 countries</b>{' '}
+              Two-time founder-CTO with P&L ownership. Today I lead <b className='text-umber font-semibold'>42 engineers across 8 countries</b>{' '}
               on a multi-tenant SaaS platform serving <b className='text-umber font-semibold'>~2M monthly active users</b> and{' '}
               <b className='text-umber font-semibold'>700+ enterprise customers</b>{' '}
                — and I own the technology decisions that grow the business, not just keep it running.

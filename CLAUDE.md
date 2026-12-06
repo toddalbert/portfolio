@@ -114,6 +114,6 @@ CSS (`.reveal-ready`, `.is-in`, `rise` keyframe) lives in `globals.css` /
 
 `public/` is intentionally lean — only assets the live site references:
 `todd-headshot.jpg` (portrait), `fishtank_cover_sm.png` (book cover),
-`toddalbert-og-image.png` (social card), `Albert-Todd-resume-June-2026.pdf`.
+`toddalbert-og-image.png` (social card), `Albert-Todd-resume-Dec-2026.pdf`.
 App icons (`app/icon.png`, `app/apple-icon.png`, `app/favicon.ico`) are picked
 up automatically by Next's metadata conventions.

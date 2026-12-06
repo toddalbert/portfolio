@@ -4,7 +4,7 @@
 // content (stats, cards, list rows) lives here.
 
 // Newest résumé actually present in /public (spec linked a stale May file).
-export const RESUME_URL = '/Albert-Todd-resume-June-2026.pdf'
+export const RESUME_URL = '/Albert-Todd-resume-Dec-2026.pdf'
 export const LINKEDIN_URL = 'https://www.linkedin.com/in/toddalbert/'
 
 export const navLinks = [
@@ -19,8 +19,8 @@ export const navLinks = [
 export const stats = [
   { count: 2, suffix: 'M', label: 'Monthly active users' },
   { count: 700, suffix: '+', label: 'Enterprise customers' },
-  { count: 30, suffix: '', label: 'Engineers led' },
-  { count: 6, suffix: '', label: 'Countries' },
+  { count: 42, suffix: '', label: 'Engineers led' },
+  { count: 8, suffix: '', label: 'Countries' },
 ]
 
 // 01 — Operating at scale: definition-list rows.
@@ -28,7 +28,7 @@ export const scaleRows = [
   { label: 'Scale', text: '~2M monthly active users on a single multi-tenant platform', faint: '— traffic that doesn\'t pause for deploys.' },
   { label: 'Customers', text: '700+ enterprises on shared infrastructure — one platform, many tenants.' },
   { label: 'Reliability', text: 'Uptime and performance held steady as both load and the customer base grow.' },
-  { label: 'Team', text: '30 engineers across 6 countries and 9 time zones, organized to ship as one.' },
+  { label: 'Team', text: '42 engineers across 8 countries, organized to ship as one.' },
   { label: 'Delivery', text: 'Velocity and stability run as one goal — enforced through review and quality gates, not traded against each other.' },
 ]
 
@@ -40,7 +40,7 @@ export const outcomes = [
     title: 'Modernizing a Global Learning Platform',
     body: 'Led a distributed engineering organization through Agile transformation, cloud optimization, and AI-driven automation — keeping delivery steady and reporting impact at board level.',
     metrics: [
-      { n: '$6.3M', l: 'budget owned' },
+      { n: '$6.5M', l: 'budget owned' },
       { n: '$1.2M/yr', l: 'cost reduced' },
     ],
   },
@@ -87,7 +87,7 @@ export const leadCards = [
 
 // 04 — Track record: definition-list rows.
 export const trackRows = [
-  { label: 'Scope now', text: 'VP of Engineering leading 30 across 6 countries — engineering, DevOps, product, integrations.' },
+  { label: 'Scope now', text: 'VP of Engineering leading 42 across 8 countries — engineering, DevOps, QA, product, integrations, support.' },
   { label: 'Distributed', text: 'One org spread over multiple time zones, run to ship as a single team.' },
   { label: 'Experience', text: '15+ years leading engineering across startups and established companies.' },
   { label: 'Mentorship', text: 'Founded a coding bootcamp and mentored hundreds of engineers into the field.' },

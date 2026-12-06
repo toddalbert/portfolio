@@ -56,7 +56,7 @@ export default function SiteFooter() {
               Silly Shooter Privacy
             </Link>
           </span>
-          <span>VP of Engineering · leading teams across 6 countries</span>
+          <span>VP of Engineering · leading teams across 8 countries</span>
         </div>
       </div>
     </footer>

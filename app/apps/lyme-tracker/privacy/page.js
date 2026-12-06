@@ -187,7 +187,7 @@ export default function LymeTrackerPrivacyPage() {
         </Section>
 
         <p className='mt-16 pt-8 border-t border-ice-rule font-mono text-[12px] tracking-[0.03em] text-ice-soft'>
-          © 2026 Todd Albert · Lyme Tracker
+          © 2026 Todd H. Albert · Lyme Tracker
         </p>
       </article>
     </main>

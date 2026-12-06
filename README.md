@@ -31,10 +31,12 @@ There is no test framework configured in this project.
 - **`app/components/home/`** — the homepage sections (`Hero`, `OperatingAtScale`,
   `Outcomes`, `HowILead`, `TrackRecord`, `Range`, `Writing`, `Book`,
   `SiteNav`, `SiteFooter`) plus `RevealController` (scroll-reveal animations),
-  `ui.jsx` (shared layout classes and the section heading) and `data.js` (all
-  section content: stats, cards, links).
+  `ui.jsx` (shared layout classes and components) and `data.js` (most section
+  content: stats, cards, links).
 - **`app/books/out-of-the-fish-tank/`** — standalone book landing page with its
   own typographic brand, its own fonts module, and JSON-LD structured data.
+- **`app/apps/*/privacy/page.js`** — privacy policies for the Lyme Tracker, GI
+  Track and Silly Shooter apps.
 - **`app/layout.js`** — root layout, global metadata, and Open Graph tags.
 - **`app/fonts.js`** — Google fonts via `next/font` for the site (Hanken Grotesk,
   Big Shoulders Display, IBM Plex Mono).

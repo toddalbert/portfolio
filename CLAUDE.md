@@ -15,7 +15,7 @@ There is no test framework configured; `npm test` does not exist.
 ### Local environment (important)
 
 This is an **Apple-Silicon (arm64)** machine and the app requires **Node ≥ 16**
-(Node 24 is the configured default via `~/.zshrc`). Two gotchas that produce
+(Node 24 is the configured default via `~/.zshrc`). Three gotchas that produce
 confusing failures:
 
 - A **bare `node`/`npm` in a non-login shell resolves to an ancient x64
@@ -52,7 +52,7 @@ Next.js 13 App Router. Routes:
   canvas (`data-tone='dark'` on the wrapper).
 - **`app/books/out-of-the-fish-tank/page.js`** — a standalone landing page for
   the book _Out of the Fish Tank_, with its own literary brand (parchment /
-  oxblood palette, Oswald + Spectral) and JSON-LD `Book` structured data.
+  terracotta palette, Oswald + Spectral) and JSON-LD `Book` structured data.
   Intentionally separate from the portfolio's visual language (Styling explains
   how it stays separate).
 - **`app/apps/lyme-tracker/privacy/page.js`** — the privacy policy for the
@@ -81,9 +81,16 @@ the font CSS variables to `<body>`.
 
 `SiteNav`, `Hero`, `OperatingAtScale`, `Outcomes`, `HowILead`, `TrackRecord`,
 `Range`, `Writing`, `Book`, `SiteFooter`, plus `RevealController`. Each section
-is a presentational component; **content lives in `data.js`** (stats, leadership
-cards, track-record rows, writing links, nav links, footer links, résumé /
-LinkedIn URLs). To change copy or links, edit `data.js` — not the markup.
+is a presentational component. **List content lives in `data.js`** (stats, scale
+and track-record rows, outcomes, leadership, range and writing cards, nav and
+footer links, résumé / LinkedIn URLs). One-off copy sits in the component's
+markup: the hero headline and lede, each section's label, title and intro, the
+book blurb, the footer line.
+
+The headline numbers (users, customers, team size, countries) repeat in
+`data.js`, the hero lede (`Hero.jsx`), the footer line (`SiteFooter.jsx`), the
+meta description (`app/layout.js`) and `design/og-card.html`: change them
+together.
 
 `ui.jsx` holds what the sections share: the layout class strings (`SHELL`,
 `SECTION`, `SPLIT`, `COLUMN`, `LABEL`, `BTN`) and the `SectionHead` and `Rows`
@@ -145,6 +152,5 @@ up automatically by Next's metadata conventions.
 
 `design/` holds the sources for the rendered brand assets and is not deployed:
 `og-card.html` renders the social card, `icon.html` the three app icons. Each
-file's header comment has its regeneration command. The social card repeats the
-four hero stats from `data.js`, so a stat change means editing `og-card.html`
-and re-rendering it too.
+file's header comment has its regeneration command. `og-card.html` repeats the
+hero stats, so re-render the card whenever they change.

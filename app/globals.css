@@ -6,7 +6,7 @@ html {
   scroll-behavior: smooth;
 }
 
-/* Ice Core tones. A band sets data-tone and Tailwind's ice-* colours read these
+/* Ice Core tones. A band sets data-tone and Tailwind's ice-* colors read these
    (as RGB channels, so opacity modifiers work). Dark is the site's canvas;
    light bands opt in with data-tone='light'. */
 :root,

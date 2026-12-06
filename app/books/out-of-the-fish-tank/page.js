@@ -114,7 +114,7 @@ export default function BookPage() {
       <section className='max-w-5xl mx-auto px-6 pt-16 pb-20 md:pt-24 md:pb-28 grid md:grid-cols-2 gap-12 md:gap-16 items-start'>
         <div>
           <p className={`${EYEBROW} mb-6`}>
-            A true story of war, survival &amp; a family that wouldn&apos;t be erased
+            A true story of war, survival &amp; a family that wouldn’t be erased
           </p>
           <h1 className={`${oswald.className} font-bold uppercase text-6xl md:text-7xl leading-[0.92] tracking-tight text-umber`}>
             Out of the<br />Fish Tank
@@ -194,7 +194,7 @@ export default function BookPage() {
               He was presumed dead by his own family. He returned years later.
             </p>
             <p>
-              They didn&apos;t believe their eyes.
+              They didn’t believe their eyes.
             </p>
             <p>
               This is the true story of a man who was knocked down by history again and again — and got up every single time.
@@ -214,7 +214,7 @@ export default function BookPage() {
         <p className={`${EYEBROW} mb-8 text-center`}>From the Opening Pages</p>
         {/* TODO(copy): replace with a real passage from the manuscript */}
         <blockquote className={`${spectral.className} italic text-2xl md:text-3xl leading-relaxed text-center text-umber border-l-2 border-clay pl-6 md:pl-0 md:border-l-0`}>
-          “To understand how a living man comes to be turned away as a ghost on his own family&apos;s doorstep, you have to go back
+          “To understand how a living man comes to be turned away as a ghost on his own family’s doorstep, you have to go back
           past two wars, a Central Asian prison camp, and two borrowed names, all the way back to a tavern in a village on the
           eastern edge of an empire that no longer exists.”
         </blockquote>
@@ -241,7 +241,7 @@ export default function BookPage() {
             <p>
               Todd H. Albert, Ph.D., spent the first part of his career as a research glaciologist, conducting NASA- and
               NOAA-funded fieldwork from Greenland to the Peruvian Andes. <em>Out of the Fish Tank</em> turns that same
-              investigative instinct inward — onto his own family&apos;s buried past, drawing on oral histories, archival
+              investigative instinct inward — onto his own family’s buried past, drawing on oral histories, archival
               transport records, and years of genealogical research to piece together a story his family nearly lost.
             </p>
           </div>
@@ -257,7 +257,7 @@ export default function BookPage() {
             migration, fear, and time.
           </p>
           <p>
-            Chaim Zeidler&apos;s life survived in fragments — names, recordings, records, memories, contradictions. This book is
+            Chaim Zeidler’s life survived in fragments — names, recordings, records, memories, contradictions. This book is
             my attempt to gather those fragments before they were lost again.
           </p>
           <p className='font-mono text-xs uppercase tracking-[0.12em] text-clay-ink'>— Todd H. Albert</p>
@@ -304,7 +304,7 @@ export default function BookPage() {
           </figure>
           <figure className='text-center'>
             <blockquote className={`${spectral.className} italic text-xl leading-relaxed text-umber`}>
-              “Everyone needs to read this. Doesn&apos;t matter Jew or Gentile.”
+              “Everyone needs to read this. Doesn’t matter Jew or Gentile.”
             </blockquote>
             <figcaption className='mt-4 font-mono uppercase tracking-[0.12em] text-xs text-clay-ink'>— Mark Reyes</figcaption>
           </figure>
@@ -366,7 +366,7 @@ export default function BookPage() {
           <div className='text-center sm:text-left'>
             <h2 className={`${oswald.className} uppercase tracking-wide text-3xl md:text-4xl mb-4 text-umber`}>Get the Book</h2>
             <p className='text-lg leading-relaxed text-umber-body mb-8'>
-              A true story of war, survival, and a family that wouldn&apos;t be erased.
+              A true story of war, survival, and a family that wouldn’t be erased.
             </p>
             <div className='flex flex-wrap justify-center sm:justify-start gap-4'>
               <a href={AMAZON_URL} className={BTN_PRIMARY}>

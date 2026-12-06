@@ -210,7 +210,7 @@ export default function GITrackPrivacyPage() {
         </Section>
 
         <p className='mt-16 pt-8 border-t border-ice-rule font-mono text-[12px] tracking-[0.03em] text-ice-soft'>
-          © 2026 Todd Albert · GI Track
+          © 2026 Todd H. Albert · GI Track
         </p>
       </article>
     </main>

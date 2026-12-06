@@ -35,7 +35,7 @@ export default function SiteFooter() {
         </div>
         <div className='flex flex-wrap justify-between gap-x-6 gap-y-2 pt-5 border-t border-ice-rule font-mono text-[12px] text-ice-soft md:col-span-2'>
           <span>
-            © 2026 Todd Albert
+            © 2026 Todd H. Albert
             <span aria-hidden='true' className='mx-[8px] text-ice-rule2'>·</span>
             <Link href='/apps/lyme-tracker/privacy' className={PRIVACY_LINK}>
               Lyme Tracker Privacy

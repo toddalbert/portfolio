@@ -2,7 +2,7 @@ import './globals.css'
 import { hankenGrotesk, bigShoulders, plexMono } from './fonts'
 
 const description =
-  'Two-time founder-CTO leading engineering at scale — ~2M monthly users, 700+ enterprise customers. I own the technology decisions that grow the business, not just keep it running.'
+  'Two-time founder-CTO leading engineering at scale — ~2M monthly active users, 700+ enterprise customers. I own the technology decisions that grow the business, not just keep it running.'
 const title = 'Todd H. Albert, Ph.D. — Founder-CTO & Technology Leader'
 
 export const metadata = {

@@ -1,7 +1,7 @@
 import { navLinks } from './data'
 import { SHELL } from './ui'
 
-// Sticky bar — wordmark + section anchors. It is the canvas colour, so at the
+// Sticky bar — wordmark + section anchors. It is the canvas color, so at the
 // top of the page it reads as part of the hero.
 export default function SiteNav() {
   return (

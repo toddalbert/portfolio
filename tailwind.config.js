@@ -1,6 +1,6 @@
 /** @type {import('tailwindcss').Config} */
 
-// An Ice Core colour reads its value from a CSS variable that [data-tone] sets
+// An Ice Core color reads its value from a CSS variable that [data-tone] sets
 // in globals.css, so the same class works on a dark band and on a light one.
 const tone = (name) => `rgb(var(--ice-${name}) / <alpha-value>)`
 
